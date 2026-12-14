@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single row, a single column, and a singleton matrix are permitted. Empty dimensions and zero arguments are excluded by strict positivity.",
+      "clause": "dimensions-and-positivity",
+      "conclusion": "The admissibility test requires its inequality for each input satisfying all four positivity conditions.",
+      "definitions": "The finite type indexed by the row count supplies the rows, and the finite type indexed by the column count supplies the columns.",
+      "dependencies": "The quantifier domain is given by the positivity and index ranges in Theorem Three dot One. The target uses finite matrices and real numbers from Mathlib.",
+      "hypotheses": "Each dimension is strictly positive, every matrix entry is strictly positive, and the real argument is strictly positive.",
+      "nonvacuity": "The singleton matrix whose entry is one and the argument one satisfy the entire hypothesis list.",
+      "quantifiers": "Both natural dimensions vary independently, followed by every real matrix of the chosen size and every real argument.",
+      "scope_and_credit": "The five authors of the first arXiv version specify the positive entries and argument in the theorem called out by their third open problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton matrix, the row total and column total each equal the unique matrix entry.",
+      "clause": "row-and-column-totals",
+      "conclusion": "The target evaluates the reciprocal exponential term once at each row total and once at each column total, then adds the two sums.",
+      "definitions": "A row total sums entries with the row index fixed. A column total sums entries with the column index fixed.",
+      "dependencies": "The definitions directly below Equation Three dot One give these two finite sums. Lean uses the universal finset for every index.",
+      "hypotheses": "The finite index types are inhabited because both dimensions are positive. All entries in each of these sums are positive.",
+      "nonvacuity": "In the singleton matrix with entry one, both totals are one and both exponential evaluations are defined for a positive argument.",
+      "quantifiers": "For each fixed row the inner sum ranges over all columns, and for each fixed column it ranges over all rows.",
+      "scope_and_credit": "The row and column totals come from the five original authors and are carried into the coefficient question by its reference to Equation Three dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The relation is non-strict and admits equality at coefficient two on a singleton matrix.",
+      "clause": "admissibility-inequality",
+      "conclusion": "The coefficient multiplies the sum over all entries. This product is bounded above by the sum of the evaluations on all rows and columns.",
+      "definitions": "For each input mass the summand is the reciprocal of the exponential of the argument divided by that mass, with one subtracted from the exponential.",
+      "dependencies": "The non-strict comparison is Equation Three dot One with its coefficient allowed to vary as requested in the third open problem.",
+      "hypotheses": "Entries, row totals, column totals, and the argument are positive. Every evaluated exponential denominator is therefore strictly positive.",
+      "nonvacuity": "An all-ones singleton matrix and argument one give finite positive summands on both sides of the comparison.",
+      "quantifiers": "The same real coefficient is chosen before the two dimensions, the entrywise positive real matrix, and the positive real argument.",
+      "scope_and_credit": "The five original authors state the comparison in Theorem Three dot One and ask about changing its right-hand coefficient later in the same version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes equality at a singleton and uses the non-strict comparison as printed in the theorem statement.",
+      "clause": "factor-two-validity",
+      "conclusion": "The first conjunct records that two itself satisfies the uniform bound, as required for a largest admissible coefficient.",
+      "definitions": "Admissibility at two means the entry sum multiplied by two is at most the aggregate of the row and column terms.",
+      "dependencies": "Theorem Three dot One proves this conjunct. The fixed Trureturing classification also supplies it at exponent zero.",
+      "hypotheses": "The original theorem uses positive real entries and a positive argument over the full rectangular index ranges.",
+      "nonvacuity": "At dimensions one by one and entry and argument both one, the weighted sum and aggregate sum are equal.",
+      "quantifiers": "With the coefficient fixed at two, admissibility still ranges over every positive rectangular size, allowable matrix, and positive argument.",
+      "scope_and_credit": "The original authors prove validity at two. The later formal classification is credited separately to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton matrix gives equality at two and a violation for each larger coefficient because the unique summand is positive.",
+      "clause": "exclusion-of-larger-coefficients",
+      "conclusion": "Every coefficient greater than two is excluded. Together with the first conjunct this gives two as the largest admissible real coefficient.",
+      "definitions": "Failure of admissibility means that the stated bound fails to hold uniformly on the original positive domain.",
+      "dependencies": "The third open problem asks expressly about replacement by a larger constant. The fixed classification at exponent zero rules out every such replacement.",
+      "hypotheses": "Only the candidate coefficient is required to exceed two. The attempted admissibility claim uses all the original positivity conditions.",
+      "nonvacuity": "The domain includes the singleton case and the real candidate range above two contains, for example, the number three.",
+      "quantifiers": "Every real coefficient strictly above two is tested against the same universal quantifier over dimensions, matrices, and arguments.",
+      "scope_and_credit": "Feng Qi, Wen-Hui Li, Shu-Bin Yu, Xin-Yu Du, and Bai-Ni Guo pose sharpness. The stored prior-solution citation is the Trureturing classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "961045f08b144321bf5e0f15599c83466913ab8d89276b98faf9d096ab4450ae",
+  "repository": "lean4human/L4H-20261214-031540-2700-SharpFactorTwoInExponentialRowAndColumnSumInequality",
+  "reviewer_operation": "site-review-CFIBmpl6aayHcZRJ7iORsB7EBVu_uwjUsdz2urJg0b8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version explicitly asks whether the factor two in Equation Three dot One can be replaced by a larger constant. The frozen manuscript preserves its positive rectangular domain, row and column totals, reciprocal exponential summand, and non-strict comparison. The Lean target records both admissibility at two and the exclusion of every larger real coefficient. The displayed anchors cover these obligations and the precise dependencies from the theorem and the third open question. The two other open problems in the same section request integral representations and have separate source coordinates.",
+  "source_digest": "36062d1164583b5c2303431453586c9e8c1d90db4d18b6e4377ef2212bace331",
+  "target_id": "proposition"
+}

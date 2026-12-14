@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The dimensions range independently over the positive integers and include $m=n=1$. Each entry and $x$ range over the strictly positive reals. The same coefficient $C$ is required for all choices.",
+      "id": "dimensions-and-positivity",
+      "lean_fragment": "    ∀ (m n : ℕ), 0 < m → 0 < n →\n      ∀ (a : Matrix (Fin m) (Fin n) ℝ), (∀ i j, 0 < a i j) →\n        ∀ (x : ℝ), 0 < x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\nu_i=\\sum_{j=1}^{n}\\mu_{ij}$ for its row sums and $\\tau_j=\\sum_{i=1}^{m}\\mu_{ij}$ for its column sums.",
+      "id": "row-and-column-totals",
+      "lean_fragment": "Finset.sum Finset.univ (fun i => term (Finset.sum Finset.univ (fun j => a i j))) +\n              Finset.sum Finset.univ (fun j => term (Finset.sum Finset.univ (fun i => a i j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{i=1}^{m} \\frac{1}{\\exp(x/\\nu_i)-1}\n+\\sum_{j=1}^{n} \\frac{1}{\\exp(x/\\tau_j)-1}\n\\ge C\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{\\exp(x/\\mu_{ij})-1}.\n$$",
+      "id": "admissibility-inequality",
+      "lean_fragment": "          let term := fun u : ℝ => 1 / (Real.exp (x / u) - 1)\n          coefficient * Finset.sum Finset.univ (fun i =>\n            Finset.sum Finset.univ (fun j => term (a i j))) ≤\n            Finset.sum Finset.univ (fun i => term (Finset.sum Finset.univ (fun j => a i j))) +\n              Finset.sum Finset.univ (fun j => term (Finset.sum Finset.univ (fun i => a i j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is two the largest real constant $C$ for which the following inequality holds for every such choice of dimensions, matrix, and $x$?",
+      "id": "factor-two-validity",
+      "lean_fragment": "admissible 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is two the largest real constant $C$ for which the following inequality holds for every such choice of dimensions, matrix, and $x$?",
+      "id": "exclusion-of-larger-coefficients",
+      "lean_fragment": "∀ coefficient : ℝ, 2 < coefficient → ¬ admissible coefficient",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c5730e174c22b2d612e84fb3684ef49ac265d70b",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses both validity of the coefficient two on the entire positive domain and failure of uniform validity for every larger real coefficient.",
+      "credit": "Feng Qi, Wen-Hui Li, Shu-Bin Yu, Xin-Yu Du, and Bai-Ni Guo prove the bound with factor two and pose the sharpness question in the first arXiv version of their paper. Trureturing’s fixed formal parameter classification gives the complete answer at exponent zero.",
+      "motivation": "The inequality compares reciprocal exponential terms evaluated at row and column totals with the same terms evaluated at individual matrix entries. The question asks how large a single coefficient can be used for all positive matrices and positive arguments.",
+      "statement": "Let $m,n$ be positive integers, let $(\\mu_{ij})$ be an $m\\times n$ matrix with strictly positive real entries, and let $x>0$ be real. Write $\\nu_i=\\sum_{j=1}^{n}\\mu_{ij}$ for its row sums and $\\tau_j=\\sum_{i=1}^{m}\\mu_{ij}$ for its column sums.\n\nIs two the largest real constant $C$ for which the following inequality holds for every such choice of dimensions, matrix, and $x$?\n\n$$\n\\sum_{i=1}^{m} \\frac{1}{\\exp(x/\\nu_i)-1}\n+\\sum_{j=1}^{n} \\frac{1}{\\exp(x/\\tau_j)-1}\n\\ge C\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{\\exp(x/\\mu_{ij})-1}.\n$$",
+      "title": "Sharpness of the factor two in the exponential row and column sum inequality"
+    },
+    "zh": {
+      "contribution": "形式目标同时要求系数二对全体允许的取值都有效，并要求每个大于二的实系数都无法在同一范围内统一成立。",
+      "credit": "Feng Qi、Wen-Hui Li、Shu-Bin Yu、Xin-Yu Du 和 Bai-Ni Guo 在论文的 arXiv 第一版中证明系数二有效，并提出其尖锐性问题。Trureturing 固定版本的形式化参数分类在指数为零时给出完整答案。",
+      "motivation": "这个不等式比较指数减一的倒数函数在矩阵行和、列和处的取值总和与在各个矩阵元素处的取值总和。原题询问一个对所有正矩阵和正自变量都有效的统一系数最大能取多少。",
+      "statement": "设 $m,n$ 为正整数，$(\\mu_{ij})$ 为一个 $m\\times n$ 矩阵，其元素均为严格正实数。设 $x$ 为正实数，记行和为 $\\nu_i=\\sum_{j=1}^{n}\\mu_{ij}$，列和为 $\\tau_j=\\sum_{i=1}^{m}\\mu_{ij}$。\n\n若要求下面的不等式对所有这样的矩阵尺寸、矩阵和 $x$ 都成立，实常数 $C$ 的最大取值是否为二？\n\n$$\n\\sum_{i=1}^{m} \\frac{1}{\\exp(x/\\nu_i)-1}\n+\\sum_{j=1}^{n} \\frac{1}{\\exp(x/\\tau_j)-1}\n\\ge C\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{\\exp(x/\\mu_{ij})-1}.\n$$",
+      "title": "指数行列和不等式中系数二的尖锐性"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-031540-2700-SharpFactorTwoInExponentialRowAndColumnSumInequality",
+  "review_scope": {
+    "boundary_cases": "A singleton matrix is allowed and has equal entry, row total, and column total. The comparison is non-strict, and zero dimensions, entries, and arguments are outside the domain.",
+    "correspondence": {
+      "conclusion": "The target requires two to be admissible and every strictly larger real coefficient to fail admissibility, which states that two is the largest admissible coefficient.",
+      "correspondence": "The frozen manuscript puts the candidate coefficient on the entry sum to the right of a greater-than-or-equal relation. Lean places that same product on the left of a less-than-or-equal relation.",
+      "definitions": "The row totals sum over columns and the column totals sum over rows. At each entry or total the same function divides one by the exponential of the argument over that mass minus one.",
+      "hypotheses": "The row count and column count are independent positive integers, every entry is a strictly positive real, and the argument is a strictly positive real.",
+      "reviewer": "site-review-CFIBmpl6aayHcZRJ7iORsB7EBVu_uwjUsdz2urJg0b8",
+      "scope": "The formulation covers the entire coefficient question of subsection Three and the domain of Theorem Three dot One. The other two questions concern separate integral representations.",
+      "source_statement": "The third open problem on page eight of the first arXiv version asks whether Equation Three dot One is sharp, explicitly asking whether its coefficient two can be increased."
+    },
+    "dependencies": "The original theorem proves the bound at two. The fixed Trureturing classification, cited as a prior solution in the same revision, establishes the entire sharpness answer at exponent zero. The target definitions use Mathlib.",
+    "domains": "The target uses finite rectangular index types over positive natural dimensions and real entries, arguments, and coefficients. The coefficient is independent of the matrix and argument.",
+    "nonvacuity": "A singleton with entry one and argument one meets the hypotheses. Each evaluated denominator is positive and its summand is well defined.",
+    "preparer": "site-publication-c5730e174c22b2d612e84fb3684ef49ac265d70b",
+    "reviewer": "site-review-CFIBmpl6aayHcZRJ7iORsB7EBVu_uwjUsdz2urJg0b8",
+    "source_sha256": "36062d1164583b5c2303431453586c9e8c1d90db4d18b6e4377ef2212bace331",
+    "target_digest": "5b6a2f9ed34533f64028e7840732c04e995cd58eb243a3e9ba9f52311350a02c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feng Qi",
+      "Wen-Hui Li",
+      "Shu-Bin Yu",
+      "Xin-Yu Du",
+      "Bai-Ni Guo"
+    ],
+    "locator": "Page eight, Section Six, subsection Three, the third open problem on the coefficient in Equation Three dot One.",
+    "path": "README.md",
+    "prior_credit": "The five original authors prove that the factor two is valid in Theorem Three dot One. Trureturing’s fixed parameter classification shows that two is the largest uniform coefficient at exponent zero.",
+    "revision": "c5730e174c22b2d612e84fb3684ef49ac265d70b",
+    "sha256": "36062d1164583b5c2303431453586c9e8c1d90db4d18b6e4377ef2212bace331"
+  },
+  "source_digest": "36062d1164583b5c2303431453586c9e8c1d90db4d18b6e4377ef2212bace331",
+  "sources": {
+    "README.md": {
+      "sha256": "36062d1164583b5c2303431453586c9e8c1d90db4d18b6e4377ef2212bace331"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let admissible : ℝ → Prop := fun coefficient =>\n    ∀ (m n : ℕ), 0 < m → 0 < n →\n      ∀ (a : Matrix (Fin m) (Fin n) ℝ), (∀ i j, 0 < a i j) →\n        ∀ (x : ℝ), 0 < x →\n          let term := fun u : ℝ => 1 / (Real.exp (x / u) - 1)\n          coefficient * Finset.sum Finset.univ (fun i =>\n            Finset.sum Finset.univ (fun j => term (a i j))) ≤\n            Finset.sum Finset.univ (fun i => term (Finset.sum Finset.univ (fun j => a i j))) +\n              Finset.sum Finset.univ (fun j => term (Finset.sum Finset.univ (fun i => a i j)))\n  admissible 2 ∧ ∀ coefficient : ℝ, 2 < coefficient → ¬ admissible coefficient\n",
+    "state": "preparing",
+    "target_digest": "5b6a2f9ed34533f64028e7840732c04e995cd58eb243a3e9ba9f52311350a02c"
+  },
+  "target_id": "proposition"
+}
