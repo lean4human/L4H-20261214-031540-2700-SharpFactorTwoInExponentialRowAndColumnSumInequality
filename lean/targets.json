@@ -9,5 +9,37 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-031540-2700-SharpFactorTwoInExponentialRowAndColumnSumInequality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5b6a2f9ed34533f64028e7840732c04e995cd58eb243a3e9ba9f52311350a02c",
+      "source": {
+        "revision": "c5730e174c22b2d612e84fb3684ef49ac265d70b",
+        "path": "README.md",
+        "sha256": "36062d1164583b5c2303431453586c9e8c1d90db4d18b6e4377ef2212bace331",
+        "authors": [
+          "Feng Qi",
+          "Wen-Hui Li",
+          "Shu-Bin Yu",
+          "Xin-Yu Du",
+          "Bai-Ni Guo"
+        ],
+        "locator": "Page eight, Section Six, subsection Three, the third open problem on the coefficient in Equation Three dot One.",
+        "prior_credit": "The five original authors prove that the factor two is valid in Theorem Three dot One. Trureturing’s fixed parameter classification shows that two is the largest uniform coefficient at exponent zero."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $m,n$ be positive integers, let $(\\mu_{ij})$ be an $m\\times n$ matrix with strictly positive real entries, and let $x>0$ be real. Write $\\nu_i=\\sum_{j=1}^{n}\\mu_{ij}$ for its row sums and $\\tau_j=\\sum_{i=1}^{m}\\mu_{ij}$ for its column sums.\n\nIs two the largest real constant $C$ for which the following inequality holds for every such choice of dimensions, matrix, and $x$?\n\n$$\n\\sum_{i=1}^{m} \\frac{1}{\\exp(x/\\nu_i)-1}\n+\\sum_{j=1}^{n} \\frac{1}{\\exp(x/\\tau_j)-1}\n\\ge C\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{\\exp(x/\\mu_{ij})-1}.\n$$",
+          "title": "Sharpness of the factor two in the exponential row and column sum inequality",
+          "value": "This determines the optimal coefficient in the comparison between the exponential terms evaluated at row and column sums and the same terms evaluated at individual entries."
+        },
+        "zh": {
+          "statement": "设 $m,n$ 为正整数，$(\\mu_{ij})$ 为一个 $m\\times n$ 矩阵，其元素均为严格正实数。设 $x$ 为正实数，记行和为 $\\nu_i=\\sum_{j=1}^{n}\\mu_{ij}$，列和为 $\\tau_j=\\sum_{i=1}^{m}\\mu_{ij}$。\n\n若要求下面的不等式对所有这样的矩阵尺寸、矩阵和 $x$ 都成立，实常数 $C$ 的最大取值是否为二？\n\n$$\n\\sum_{i=1}^{m} \\frac{1}{\\exp(x/\\nu_i)-1}\n+\\sum_{j=1}^{n} \\frac{1}{\\exp(x/\\tau_j)-1}\n\\ge C\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{\\exp(x/\\mu_{ij})-1}.\n$$",
+          "title": "指数行列和不等式中系数二的尖锐性",
+          "value": "此题确定指数项在行和与列和处的取值总和与各矩阵元素处的取值总和之间的最优统一比较系数。"
+        }
+      }
+    }
+  }
 }
